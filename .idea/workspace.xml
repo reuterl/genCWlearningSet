@@ -5,13 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="50c2b75e-27aa-4f4d-b02b-fea2b1bc813f" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/genCWlearningSet.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/morseData.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/genCWlearningSet.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/genCWlearningSet.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/morseData.py" beforeDir="false" afterPath="$PROJECT_DIR$/morseData.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,6 +25,65 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000251468116308" />
+      <entry key="S2" value="1.0931170136236086" />
+      <entry key="S5" value="1.5655728400158808" />
+      <entry key="S10" value="2.0567118719135884" />
+      <entry key="S30" value="2.6156395327326467" />
+      <entry key="S60" value="2.830170858325405" />
+      <entry key="M2" value="3.079563098828296" />
+      <entry key="M5" value="3.5884019265651497" />
+      <entry key="M10" value="4.762239420108532" />
+      <entry key="M15" value="6.247173967123325" />
+      <entry key="M30" value="10.108000871260257" />
+      <entry key="H1" value="16.02673285287385" />
+      <entry key="H2" value="24.81447906092535" />
+      <entry key="H4" value="41.27144908552393" />
+      <entry key="D1" value="156.10888309499697" />
+      <entry key="W1" value="221.16153429670013" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.601781696719195E-227" />
+      <entry key="S2" value="2.000556547872498E-57" />
+      <entry key="S5" value="2.0915118651398647E-23" />
+      <entry key="S10" value="4.573305003102093E-12" />
+      <entry key="S30" value="1.6598801146185642E-4" />
+      <entry key="S60" value="0.01288363347281567" />
+      <entry key="M2" value="0.11350609443028013" />
+      <entry key="M5" value="0.41880096355659885" />
+      <entry key="M10" value="0.6471485690216268" />
+      <entry key="M15" value="0.7482221244640733" />
+      <entry key="M30" value="0.8747864300963288" />
+      <entry key="H1" value="1.0701907966494513" />
+      <entry key="H2" value="1.5226440205582326" />
+      <entry key="H4" value="2.6885413394850746" />
+      <entry key="D1" value="12.228123594100683" />
+      <entry key="W1" value="17.806463818632007" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.23325824788420185" />
+      <entry key="MS500" value="0.7474485352063829" />
+      <entry key="S2" value="1.0043439154571163" />
+      <entry key="S5" value="1.4326290839189328" />
+      <entry key="S10" value="1.9139564821024915" />
+      <entry key="S30" value="2.5325322569442967" />
+      <entry key="S60" value="2.793757303554055" />
+      <entry key="M2" value="3.1624053114846213" />
+      <entry key="M5" value="3.9894307673960903" />
+      <entry key="M10" value="5.3969511066644005" />
+      <entry key="M15" value="6.984578334196558" />
+      <entry key="M30" value="10.97402023224315" />
+      <entry key="H1" value="17.089232785362828" />
+      <entry key="H2" value="26.329996591903434" />
+      <entry key="H4" value="43.950252135196834" />
+      <entry key="D1" value="168.32409973827558" />
+      <entry key="W1" value="238.96516303035156" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2
 }</component>
@@ -43,8 +99,16 @@
     "Python.morseData.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "git-widget-placeholder": "master",
-    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
+    "last_opened_file_path": "/home/luke/PycharmProjects/genCWlearningSet",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyAllInterpretersConfigurable"
   }
 }]]></component>
   <component name="RunManager" selected="Python.morseData">
@@ -61,6 +125,9 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/gauseian.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -79,10 +146,14 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="~/PycharmProjects/genCWlearningSet/.venv" />
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
-      <option name="IS_MODULE_SDK" value="true" />
+      <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="false" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/morseData.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -102,7 +173,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-5781019d23a5-cbfc7b97e6b2-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-252.28539.58" />
+        <option value="bundled-python-sdk-bd0420dd69d0-f23a76ab2c22-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.8311.194" />
       </set>
     </attachedChunks>
   </component>
@@ -113,7 +184,25 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1796316894110</updated>
+      <workItem from="1796863188650" duration="18820000" />
     </task>
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/morseData.py</url>
+          <line>300</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/genCWlearningSet$morseData.coverage" NAME="morseData Coverage Results" MODIFIED="1796934440516" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

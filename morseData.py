@@ -8,6 +8,9 @@ import matplotlib.pyplot as plt
 import tensorflow as tf
 import random
 
+from keras.src.ops import convert_to_tensor
+
+
 #import skimage
 
 # This is a sample Python script.
@@ -80,6 +83,34 @@ class morseData():
             if step[1] == 99:
                 break
         return seq
+
+    def getSeqTimeChar(self, char, timingSeq):
+        """ adds up the time less the final word/character space """
+        seqChar = self.getMorseSeqRev(char.upper())
+        totalTime = 0
+        for i in range((2*len(seqChar))-1):
+            totalTime += timingSeq[i]
+        return totalTime
+
+    def getSeqTime(self, timingSeq):
+        """ adds up the time of elements including the word/character space"""
+        seqIdx = 0
+        totalTime = 0
+        while (timingSeq[seqIdx] != -1):
+            totalTime += timingSeq[seqIdx]
+            seqIdx += 1
+        return totalTime
+
+
+    def getSeqElements(self, char):
+        seq = self.getMorseSeqRev(char.upper())
+        elementCount = len(seq)-1 # count up marks
+        for e in seq:
+            if e == 1:
+                elementCount += 3
+            else:
+                elementCount += 1
+        return elementCount
 
     def decodeMorseSeq(self, seq):
         step = self.getNodeIdx(0)
@@ -173,6 +204,7 @@ class morseData():
         ')': [  [0, 0], 56, CDAH], # 64
         '-': [  [0, 0], 52, CDAH], # 65
     }
+
 def test(char):
     CWdata = morseData()
     character = char
@@ -194,8 +226,8 @@ test('k')
 test('7')
 test('3')
 """
-
-alphaCharacters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890'
+test('+')
+alphaCharacters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890+'
 alphaList = list(alphaCharacters)
 print(alphaList)
 CWdata = morseData()
@@ -204,21 +236,27 @@ label =0
 x =[]
 for alpha in alphaList:
     for wpm in [5,7,10,16,20]:
-        for i in range(10):
-            T= CWdata.generateTiming(alpha, wpm, CWdata.lastMarkType.spaceWord)
-            labels.append(label)
-            x.append(T)
+        for  wt in CWdata.lastMarkType:
+            for i in range(10):
+                T= CWdata.generateTiming(alpha, wpm, wt)
+                labels.append(label)
+                x.append(T)
     label += 1
     #print(alpha, x)
-print('Sizeof(T) = ', len(T))
+#print('Sizeof(T) = ', len(T))
+seq = [720.0, 240.0, 720.0, 240.0, -1.0,-1.0,-1.0,-1.0,-1.0,-1.0,-1.0 ]
 
-print(labels)
+for i in range(10):
+    x.append(seq)
+    labels.append(36)
+
+print('labels= ', labels)
 
 
 model = tf.keras.Sequential([
     tf.keras.layers.InputLayer(shape=[11]),
     tf.keras.layers.Dense(128, activation='relu'),
-    tf.keras.layers.Dense(len(alphaList))])
+    tf.keras.layers.Dense(len(labels))])
 
 
 model.compile(optimizer='adam',
@@ -230,7 +268,6 @@ Ty = tf.convert_to_tensor(labels,dtype=tf.int32)
 #print(Tx,Ty)
 
 model.fit(Tx, Ty, epochs=5, verbose=1)
-
 test = []
 label_test = []
 label = 0
@@ -246,26 +283,43 @@ qtest = []
 qtest.append(CWdata.generateTiming('Q', 5, CWdata.lastMarkType.spaceWord))
 q_test = tf.convert_to_tensor(qtest)
 
-qpred = model.predict(q_test)
-"""
-"""
-ialpha = 0
-for predlist in qpred:
-    for pred in predlist:
-        print('character = ',alphaList[ialpha], 'pred = ', pred)
-        ialpha += 1
-"""
-"""
+
+Probability_model = tf.keras.Sequential([model,tf.keras.layers.Softmax()])
+predictions = Probability_model.predict(x_test)
+for pred in predictions:
+    pass
+    #print(np.argmax(pred))
+#print(predictions)
 
 
-#print('len(Tx) = ', len(Tx))
-#print(len(y_pred))
-#print(x_test)
-#print('y_pred = ', y_pred, " Char = ", alphaList[y_pred])
-print('=========')
-#print(x_test, y_test)
-print('=========')
+def testSeq(seq):
+    Tc = tf.convert_to_tensor(seq)
+    Tc = (tf.expand_dims(Tc, 0))
+    single_prediction = Probability_model.predict(Tc)
+    CC = np.argmax(single_prediction[0])
+    print('CC = ', CC)
+    predChar = alphaList[CC]
+    print('Char = ', predChar)
+    elements = CWdata.getSeqElements(predChar)
+    totalTime = CWdata.getSeqTimeChar(predChar, seq)
+    print('Elements =', elements)
+    print('totalTime = ', totalTime)
+    WPM = CWdata.TditMs2WPM(totalTime/elements)
+    print('Char = ', predChar,' WPM = ', WPM, 'Conf = ', single_prediction[0, CC])
+    #print(single_prediction[0])
 
-score = model.evaluate(x_test,y_test, verbose = 1)
-print(score)
+
+seq = CWdata.generateTiming('Q', 5, CWdata.lastMarkType.spaceIdle)
+seq = [720.0, 240.0, 720.0, 240.0, -1.0,-1.0,-1.0,-1.0,-1.0,-1.0,-1.0 ]
+print(seq)
+testSeq(seq)
+
+converter = tf.lite.TFLiteConverter.from_keras_model(model)
+tflite_model = converter.convert()
+
+with open('converted_model.tflite', 'wb') as f:
+  f.write(tflite_model)
+
+print("Done.")
+exit()
 
